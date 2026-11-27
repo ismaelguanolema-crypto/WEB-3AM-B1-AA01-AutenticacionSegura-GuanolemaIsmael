@@ -1,0 +1,3 @@
+@model ForgotForm
+@{ViewData["Title"]="Recuperar acceso";}
+<section class="card form-card single"><span class="eyebrow">AUTO / SEGURIDAD</span><h1>¿Olvidaste tu contraseña?</h1><p class="muted">Te enviaremos un enlace válido durante 30 minutos a tu correo registrado.</p><form method="post" asp-action="Forgot"><div asp-validation-summary="All" class="validation"></div><label asp-for="Email"></label><input asp-for="Email" type="email" autocomplete="email" required/><button type="submit" class="primary">Enviar enlace →</button></form><p class="bottom"><a asp-controller="Account" asp-action="Login">← Volver</a></p></section>

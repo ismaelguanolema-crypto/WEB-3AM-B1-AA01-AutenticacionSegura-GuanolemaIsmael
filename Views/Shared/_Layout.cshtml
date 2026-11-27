@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] | AutoShield</title><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body><header class="top"><a class="brand" asp-controller="Panel" asp-action="Index"><span class="mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4 34 10v12c0 7-7 12-14 15C13 34 6 29 6 22V10L20 4Z" stroke="currentColor" stroke-width="2.5"/><path d="m12 21 5 5 11-12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>Auto<span>Shield</span></a><nav>
+@if(User.Identity?.IsAuthenticated == true){
+<a asp-controller="Panel" asp-action="Index">Mi cuenta</a>
+@if(User.IsInRole("Administrador")){<a asp-controller="Admin" asp-action="Index">Administración</a>}
+<form asp-controller="Account" asp-action="Logout" method="post"><button class="outline" type="submit">Cerrar sesión</button></form>
+}else{<a asp-controller="Account" asp-action="Login">Ingresar</a><a class="outline" asp-controller="Account" asp-action="Register">Crear cuenta</a>}
+</nav></header><main class="container">
+@if(TempData["Message"] is string msg){<div class="alert success" role="status">@msg</div>}
+@if(TempData["Error"] is string err){<div class="alert error" role="alert">@err</div>}
+@RenderBody()</main><footer><span>AutoShield / Centro de identidad automotriz</span><span>Programación Web I · AA01</span></footer><script src="~/js/site.js" asp-append-version="true"></script></body></html>
